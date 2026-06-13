@@ -1,0 +1,25 @@
+public class FinancialForecast{
+
+    public static double calculateFutureValue(double presentValue, double interestRate, int years) {
+        return presentValue * Math.pow(1 + interestRate, years);
+    }
+
+    public static double calculateFutureValueRecursive(double presentValue, double interestRate, int years) {
+        if (years <= 0) {
+            return presentValue;
+        }
+        return (1+interestRate) * calculateFutureValueRecursive(presentValue, interestRate, years - 1);
+    }
+
+    public static void main(String[] args) {
+        double presentValue = 1000.0;
+        double interestRate = 0.05;
+        int years = 10;
+
+        double futureValueIterative = FinancialForecast.calculateFutureValue(presentValue, interestRate, years);
+        System.out.println("Future Value (Iterative): " + futureValueIterative);
+
+        double futureValueRecursive = FinancialForecast.calculateFutureValueRecursive(presentValue, interestRate, years);
+        System.out.println("Future Value (Recursive): " + futureValueRecursive);
+    }
+}
